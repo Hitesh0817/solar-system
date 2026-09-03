@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLARIS — Interactive Solar System Explorer</title>
+<meta name="description" content="An interactive, mission-control styled map of the Sun and its eight planets — orbital motion, real
+distances, and mission data.">
+<!-- Display face for headings/labels, condensed technical face for body/data -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#system">Skip to orbital map</a>
+<!-- Decorative background: stars, nebula haze, comets -->
+<div class="cosmos" aria-hidden="true">
+<div class="stars stars--small"></div>
+<div class="stars stars--medium"></div>
+<div class="stars stars--large"></div>
+<div class="nebula nebula--cyan"></div>
+<div class="nebula nebula--purple"></div>
+<div class="comet comet--one"></div>
+<div class="comet comet--two"></div>
+</div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<!-- NAV -->
+<header class="topbar">
+<div class="topbar__brand"><span class="topbar__mark"></span>SOLARIS</div>
+<nav class="topbar__nav" aria-label="Primary">
+<a href="#system">System</a>
+<a href="#data">Mission Data</a>
+<a href="#missions">Missions</a>
+<a href="#about">Hitesh</a>
+<a href="#site-footer">Contact</a>
+</nav>
+<div class="topbar__status"><span class="status-dot"></span>Live Telemetry</div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero">
+<div class="hero__inner" style="display:flex;flex-direction:column;align-items:center;">
+<span class="hero__tag">Mission Log · Deep Space Program</span>
+<h1 class="hero__title">Explore the<br><span class="hero__title-glow">Solar System</span></h1>
+<p class="hero__subtitle">A live orbital map of the Sun and its eight planets — plus mission history and my developer command profile,
+rendered entirely in your browser.</p>
+<a href="#system" class="btn btn--launch">Launch Explorer <span class="btn__arrow" aria-hidden="true">→</span></a>
+</div>
+<a href="#system" class="hero__scroll" aria-label="Scroll to the orbital map">
+<span class="hero__scroll-line" aria-hidden="true"></span>
+Scroll
+</a>
+</section>
+<!-- ORBITAL MAP + PANEL -->
+<section class="system" id="system">
+<div class="section-heading">
+<span class="section-heading__code">SEC. 01</span>
+<h2>Live Orbital Map</h2>
+<p>Hover or focus any world for its vitals. Orbital speeds are staged for visibility, not to scale.</p>
+</div>
+<div class="system__grid">
+<!-- Orbit visualization -->
+<div class="orbit-stage">
+<div class="solar-system">
+<div class="sun"><span class="sun__label">Sun</span></div>
+<div class="orbit orbit--mercury">
+<div class="planet planet--mercury" tabindex="0">
+<span class="planet__tooltip"><strong>Mercury</strong><em>57.9M km · 88-day year</em></span>
+</div>
+</div>
+<div class="orbit orbit--venus">
+<div class="planet planet--venus" tabindex="0">
+<span class="planet__tooltip"><strong>Venus</strong><em>108.2M km · 225-day year</em></span>
+</div>
+</div>
+<div class="orbit orbit--earth">
+<div class="planet planet--earth" tabindex="0">
+<span class="planet__tooltip"><strong>Earth</strong><em>149.6M km · 365-day year</em></span>
+</div>
+</div>
+<div class="orbit orbit--mars">
+<div class="planet planet--mars" tabindex="0">
+<span class="planet__tooltip"><strong>Mars</strong><em>227.9M km · 687-day year</em></span>
+</div>
+</div>
+<div class="orbit orbit--jupiter">
+<div class="planet planet--jupiter" tabindex="0">
+<span class="planet__tooltip"><strong>Jupiter</strong><em>778.5M km · 12-year orbit</em></span>
+</div>
+</div>
+<div class="orbit orbit--saturn">
+<div class="planet planet--saturn" tabindex="0">
+<span class="planet__tooltip"><strong>Saturn</strong><em>1.43B km · 29-year orbit</em></span>
+</div>
+</div>
+<div class="orbit orbit--uranus">
+<div class="planet planet--uranus" tabindex="0">
+<span class="planet__tooltip"><strong>Uranus</strong><em>2.87B km · 84-year orbit</em></span>
+</div>
+</div>
+<div class="orbit orbit--neptune">
+<div class="planet planet--neptune" tabindex="0">
+<span class="planet__tooltip"><strong>Neptune</strong><em>4.5B km · 165-year orbit</em></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Planet information panel -->
+<div class="planet-panel">
+<ul class="planet-list">
+<li class="planet-card planet-card--mercury">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Mercury</h3><span class="planet-card__order">01</span></div>
+<p class="planet-card__desc">The smallest planet and closest to the Sun, scarred by ancient impact craters and swinging
+between extreme heat and cold.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>57.9M km</dd></div>
+<div><dt>Day</dt><dd>59 Earth days</dd></div>
+<div><dt>Moons</dt><dd>0</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--venus">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Venus</h3><span class="planet-card__order">02</span></div>
+<p class="planet-card__desc">The hottest planet in the solar system, wrapped in a thick carbon-dioxide atmosphere that traps
+heat in a runaway greenhouse effect.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>108.2M km</dd></div>
+<div><dt>Day</dt><dd>243 Earth days</dd></div>
+<div><dt>Moons</dt><dd>0</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--earth">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Earth</h3><span class="planet-card__order">03</span></div>
+<p class="planet-card__desc">Our home world, and the only known planet with liquid water on its surface and life in its
+biosphere.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>149.6M km</dd></div>
+<div><dt>Day</dt><dd>24 hours</dd></div>
+<div><dt>Moons</dt><dd>1</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--mars">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Mars</h3><span class="planet-card__order">04</span></div>
+<p class="planet-card__desc">The Red Planet, home to Olympus Mons — the tallest known volcano in the solar system — and a
+prime target for future missions.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>227.9M km</dd></div>
+<div><dt>Day</dt><dd>24.6 hours</dd></div>
+<div><dt>Moons</dt><dd>2</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--jupiter">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Jupiter</h3><span class="planet-card__order">05</span></div>
+<p class="planet-card__desc">The largest planet by far, a gas giant marked by the Great Red Spot — a storm wider than Earth
+that has raged for centuries.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>778.5M km</dd></div>
+<div><dt>Day</dt><dd>9.9 hours</dd></div>
+<div><dt>Moons</dt><dd>95+</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--saturn">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Saturn</h3><span class="planet-card__order">06</span></div>
+<p class="planet-card__desc">Famous for its dramatic ring system of ice and rock, Saturn is the least dense planet — it would
+float in a large enough bathtub.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>1.43B km</dd></div>
+<div><dt>Day</dt><dd>10.7 hours</dd></div>
+<div><dt>Moons</dt><dd>140+</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--uranus">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Uranus</h3><span class="planet-card__order">07</span></div>
+<p class="planet-card__desc">An ice giant tipped almost entirely on its side, with a pale cyan haze coming from methane in
+its upper atmosphere.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>2.87B km</dd></div>
+<div><dt>Day</dt><dd>17.2 hours</dd></div>
+<div><dt>Moons</dt><dd>28</dd></div>
+</dl>
+</div>
+</li>
+<li class="planet-card planet-card--neptune">
+<span class="planet-card__swatch" aria-hidden="true"></span>
+<div class="planet-card__body">
+<div class="planet-card__row"><h3>Neptune</h3><span class="planet-card__order">08</span></div>
+<p class="planet-card__desc">The farthest planet from the Sun and the windiest, with supersonic storms racing across its deep
+blue atmosphere.</p>
+<dl class="planet-card__stats">
+<div><dt>Distance</dt><dd>4.5B km</dd></div>
+<div><dt>Day</dt><dd>16.1 hours</dd></div>
+<div><dt>Moons</dt><dd>16</dd></div>
+</dl>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- STATS -->
+<section class="stats" id="data">
+<div class="section-heading">
+<span class="section-heading__code">SEC. 02</span>
+<h2>Mission Data</h2>
+<p>A few numbers that put the neighborhood in perspective.</p>
+</div>
+<div class="stats__grid">
+<div class="stat-card">
+<span class="stat-card__value">4.6<small>B yrs</small></span>
+<span class="stat-card__label">Age of the solar system</span>
+</div>
+<div class="stat-card">
+<span class="stat-card__value">8</span>
+<span class="stat-card__label">Planets in orbit</span>
+</div>
+<div class="stat-card">
+<span class="stat-card__value">290<small>+</small></span>
+<span class="stat-card__label">Confirmed moons, system-wide</span>
+</div>
+<div class="stat-card">
+<span class="stat-card__value">150M<small>km</small></span>
+<span class="stat-card__label">One astronomical unit</span>
+</div>
+<div class="stat-card">
+<span class="stat-card__value">17<small>km/s</small></span>
+<span class="stat-card__label">Voyager 1 cruising speed</span>
+</div>
+<div class="stat-card">
+<span class="stat-card__value">15M<small>°C</small></span>
+<span class="stat-card__label">Core temperature of the Sun</span>
+</div>
+</div>
+</section>
+<!-- PERSONAL PROFILE -->
+<section class="profile" id="about">
+<div class="section-heading">
+<span class="section-heading__code">SEC. 03</span>
+<h2>Mission Specialist · Hitesh</h2>
+<p>A personal command profile embedded into the SOLARIS mission interface.</p>
+</div>
+<div class="profile__grid">
+<article class="profile__card">
+<span class="profile__eyebrow">Crew Profile</span>
+<h3>Hitesh Jena</h3>
+<p>
+B.Tech Computer Science student and aspiring software professional focused on
+frontend development, software quality analysis, and building practical applications.
+I enjoy turning ideas into clean, usable interfaces while strengthening my skills in
+Java, HTML, CSS, JavaScript, SQL and modern testing workflows.
+</p>
+<div class="profile__tags" aria-label="Technical skills">
+<span class="profile__tag">Java</span>
+<span class="profile__tag">HTML</span>
+<span class="profile__tag">CSS</span>
+<span class="profile__tag">JavaScript</span>
+<span class="profile__tag">SQL</span>
+<span class="profile__tag">MySQL</span>
+<span class="profile__tag">Selenium</span>
+<span class="profile__tag">JIRA</span>
+<span class="profile__tag">Git</span>
+</div>
+</article>
+<aside class="profile__card profile__side">
+<div class="profile__metric">
+<strong>B.Tech · CSE</strong>
+<span>Computer Science & Engineering</span>
+</div>
+<div class="profile__metric">
+<strong>CGPA 6.69</strong>
+<span>Academic record shared for the portfolio profile</span>
+</div>
+<div class="profile__metric">
+<strong>Target Roles</strong>
+<span>Frontend Developer · Software Quality Analysis</span>
+</div>
+<div class="profile__metric">
+<strong>Core Project</strong>
+<span>Online Banking Application with Java, SQL/MySQL and web UI</span>
+</div>
+</aside>
+</div>
+</section>
+<!-- SPACEFLIGHT MISSION ARCHIVE -->
+<section class="missions" id="missions">
+<div class="section-heading">
+<span class="section-heading__code">SEC. 04</span>
+<h2>Mission Archive</h2>
+<p>Selected milestones from humanity's spaceflight history, presented as a compact command timeline.</p>
+</div>
+<div class="mission-timeline">
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1957</span><span class="profile__eyebrow">FIRST ORBIT</span></div>
+<h3>Sputnik 1</h3>
+<p>First artificial Earth satellite, opening the Space Age.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1961</span><span class="profile__eyebrow">HUMAN FLIGHT</span></div>
+<h3>Vostok 1</h3>
+<p>Yuri Gagarin became the first human to orbit Earth.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1969</span><span class="profile__eyebrow">MOON LANDING</span></div>
+<h3>Apollo 11</h3>
+<p>First crewed lunar landing; Neil Armstrong and Buzz Aldrin walked on the Moon.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1971</span><span class="profile__eyebrow">DEEP SPACE</span></div>
+<h3>Mariner 9</h3>
+<p>First spacecraft to orbit another planet, transforming our view of Mars.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1977</span><span class="profile__eyebrow">OUTER WORLDS</span></div>
+<h3>Voyager 1 & 2</h3>
+<p>Historic planetary flybys that expanded our knowledge of Jupiter, Saturn and the outer solar system.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1990</span><span class="profile__eyebrow">EYE IN SPACE</span></div>
+<h3>Hubble Space Telescope</h3>
+<p>A landmark observatory that changed astronomy with deep, high-resolution observations.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">1997</span><span class="profile__eyebrow">MARS</span></div>
+<h3>Pathfinder / Sojourner</h3>
+<p>Demonstrated a low-cost Mars landing system and robotic surface operations.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2000</span><span class="profile__eyebrow">PERMANENT PRESENCE</span></
+div>
+<h3>ISS Expedition Era</h3>
+<p>The International Space Station began continuous long-duration human occupation.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2004</span><span class="profile__eyebrow">SATURN SYSTEM</span></div>
+<h3>Cassini–Huygens</h3>
+<p>Long-term study of Saturn, its rings and moons; Huygens landed on Titan in 2005.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2012</span><span class="profile__eyebrow">OUTER EDGE</span></div>
+<h3>Curiosity</h3>
+<p>NASA's Mars rover began exploring Gale Crater and investigating ancient habitability.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2015</span><span class="profile__eyebrow">PLUTO</span></div>
+<h3>New Horizons</h3>
+<p>First close flyby of Pluto, followed by exploration of Kuiper Belt objects.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2018</span><span class="profile__eyebrow">SOLAR</span></div>
+<h3>Parker Solar Probe</h3>
+<p>Designed to study the Sun's outer atmosphere and repeatedly pass extremely close to it.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2020</span><span class="profile__eyebrow">SAMPLE RETURN</span></div>
+<h3>OSIRIS-REx</h3>
+<p>Collected material from asteroid Bennu and returned the sample to Earth in 2023.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2021</span><span class="profile__eyebrow">MARS LIFE SEARCH</span></div>
+<h3>Perseverance</h3>
+<p>Began searching for signs of ancient microbial life and caching Martian rock samples.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2021</span><span class="profile__eyebrow">DEEP OBSERVATORY</span></div>
+<h3>James Webb Space Telescope</h3>
+<p>Launched as a next-generation infrared observatory for studying the early universe and exoplanets.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2023</span><span class="profile__eyebrow">LUNAR SOUTH</span></div>
+<h3>Chandrayaan-3</h3>
+<p>India achieved a successful soft landing near the Moon's south polar region.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2023</span><span class="profile__eyebrow">SOLAR INDIA</span></div>
+<h3>Aditya-L1</h3>
+<p>India's first dedicated solar observatory mission, focused on the Sun and its space environment.</p>
+</article>
+<article class="mission-card">
+<div class="mission-card__top"><span class="timeline__year">2024</span><span class="profile__eyebrow">LUNAR ROBOTICS</span></div>
+<h3>SLIM / Commercial Lunar Missions</h3>
+<p>A new era of precision lunar landing and commercially operated Moon missions broadened lunar access.</p>
+</article>
+</div>
+<div class="mission-note">
+<strong>Data note:</strong> This archive is intentionally a curated milestone timeline rather than a list of every launch.
+Because live web verification is unavailable in this session, it is not presented as a complete “all missions through September 3,
+2026” register.
+The page is structured so newer missions can be added easily as verified data becomes available.
+</div>
+</section>
+<!-- CONTACT / PERSONAL CTA -->
+<section class="contact" id="contact">
+<div class="contact-panel">
+<div>
+<span class="contact-panel__kicker">Open Channel</span>
+<h2>Build. Test. Launch.</h2>
+<p>
+I’m Hitesh — a B.Tech CSE student building toward frontend and software-quality roles.
+This portfolio combines my interest in technology with a mission-control visual style.
+</p>
+</div>
+<div>
+<div class="contact-panel__meta">
+<span>Primary stack: Java · HTML · CSS · JavaScript · SQL/MySQL</span>
+<span>Quality track: Manual Testing · Selenium basics · JIRA</span>
+<span>Project focus: Online Banking Application</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="footer" id="site-footer">
+<div class="footer__mission-grid">
+<div class="footer__panel">
+<h4>Mission Control</h4>
+<p>SOLARIS is an educational, browser-based visualization concept inspired by real spacecraft mission interfaces.</p>
+</div>
+<div class="footer__panel">
+<h4>Hitesh // Crew</h4>
+<a href="#about">Profile</a>
+<a href="#missions">Mission archive</a>
+<a href="#contact">Open channel</a>
+</div>
+<div class="footer__panel">
+<h4>Navigation</h4>
+<a href="#system">Orbital map</a>
+<a href="#data">Mission data</a>
+<a href="#missions">Space missions</a>
+</div>
+</div>
+<div class="footer__top">
+<div class="footer__brand">
+<div class="topbar__brand"><span class="topbar__mark"></span>SOLARIS</div>
+<p>
+An independent educational visualization of our solar system,
+expanded with a mission archive and a personal developer command profile for Hitesh.
+</p>
+</div>
+<div class="footer__links">
+<div>
+<h4>Explore</h4>
+<a href="#system">Orbital map</a>
+<a href="#data">Mission data</a>
+<a href="#missions">Mission archive</a>
+</div>
+<div>
+<h4>Hitesh</h4>
+<a href="#about">About me</a>
+<a href="#contact">Career profile</a>
+<a href="#about">Technical skills</a>
+</div>
+<div>
+<h4>Program</h4>
+<a href="#missions">Space milestones</a>
+<a href="#site-footer">About this build</a>
+<a href="#site-footer">Data note</a>
+</div>
+</div>
+</div>
+<div class="footer__credits">
+© 2026 Solaris Deep Space Program · Built as a student portfolio concept for Hitesh Jena ·
+Space mission entries are curated milestones, not an exhaustive launch database.
+</div>
+<div class="footer__bottom">
+<span>© 2026 Solaris Deep Space Program</span>
+<span class="footer__status"><span class="status-dot"></span>All systems nominal</span>
+</div>
+</footer>
+</body>
+</html
